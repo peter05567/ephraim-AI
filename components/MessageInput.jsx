@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     borderColor: '#222',
     borderTopRightRadius:30,
     borderTopLeftRadius:30,
-    elevation:5,
+    
   },
   input: {
     flex: 1,

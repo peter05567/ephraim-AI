@@ -5,7 +5,7 @@ import ChatDrawer from '../components/ChatDrawer';
 import ChatBubble from '../components/ChatBubble';
 import MessageInput from '../components/MessageInput';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { auth } from '@/utils/firebase';
+import { auth,db } from '@/utils/firebase';
 import { signOut } from 'firebase/auth';
 
 export default function ChatScreen() {

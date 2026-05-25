@@ -23,6 +23,7 @@ export default function login() {
       router.push('/')
       console.log('User signed in:', user);
       //add to database
+      
     } catch (error) {
       console.error('Error signing in:', error.message);
     }

@@ -5,8 +5,9 @@ import { Ionicons } from '@expo/vector-icons'
 import TypingText from '@/components/TypingText'
 import { useColorScheme } from '@/hooks/use-color-scheme'
 import { router } from 'expo-router'
-import { auth } from '@/utils/firebase'
+import { auth,db } from '@/utils/firebase'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { addDoc, collection } from 'firebase/firestore'
 
 
 export default function signup() {
@@ -17,6 +18,7 @@ export default function signup() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
+  const [loading, setLoading] = useState(false);
   
   const  handleSignUp = async () => {
    if (!email || !password) {
@@ -28,6 +30,13 @@ export default function signup() {
       const user = userCredential.user;
       user.displayName = username;
       console.log('User signed up:', user);
+      //add to database
+      await addDoc(collection(db, 'users'), {
+        uid: user.uid,
+        email: user.email,
+        username: user.displayName,
+      });
+      setLoading(false);
       router.replace('/'); // navigate to home after sign-up
     } catch (error) {
       console.error('Error signing up:', error.message);
@@ -68,8 +77,7 @@ export default function signup() {
           onChangeText={setPassword}
         />
         <TouchableOpacity style={[styles.button, { backgroundColor: isDark ? '#333' : '#fff' }]} onPress={handleSignUp}>
-          <Text style={[styles.buttonText, { color: isDark ? '#fff' : '#000' }]}>Sign Up with Google</Text>
-          <Ionicons name="logo-google" size={24} color={isDark ? '#fff' : '#000'} />
+          {loading ? <Text>Loading...</Text> : <Text style={[styles.buttonText, { color: isDark ? '#fff' : '#000' }]}>Sign Up</Text>}
         </TouchableOpacity>
         <Text style={{ color: isDark ? '#fff' : '#f5f5f5', marginTop: 20 }}>
           Already have an account? <Text style={{ color: isDark ? '#fff' : '#f5f5f5' }} onPress={() => router.push('login')}>Login</Text>
